@@ -49,6 +49,10 @@ O cliente sobe `servidor_mcp.py` via stdio, lista as tools, cria uma tarefa e li
 | `criar_tarefa` | `criar_tarefa(titulo: str) -> dict` | Faz `POST /tarefas` na API e devolve a tarefa criada |
 | `listar_tarefas` | `listar_tarefas() -> list` | Faz `GET /tarefas` na API e devolve a lista |
 
+## Compatibilidade com o SDK MCP
+
+O servidor funciona com `mcp` 1.x (`FastMCP`) e 2.x (`MCPServer`). O cliente de teste normaliza a resposta das tools tanto quando o conteúdo vem em um único bloco JSON quanto quando uma lista é dividida em múltiplos blocos de conteúdo.
+
 ## Estrutura do repositório
 
 ```text
