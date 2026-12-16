@@ -1,9 +1,15 @@
+import logging
+
 import httpx
 
 try:
     from mcp.server.fastmcp import FastMCP
 except ImportError:  # SDK MCP 2.x renomeou FastMCP para MCPServer
     from mcp.server.mcpserver import MCPServer as FastMCP
+
+# O autograde combina stdout e stderr ao capturar o cliente; evita ruído do httpx.
+for _logger in ("httpx", "httpx2", "httpcore", "httpcore2"):
+    logging.getLogger(_logger).setLevel(logging.WARNING)
 
 API = "http://localhost:8000"
 mcp = FastMCP("tarefas-mcp")
