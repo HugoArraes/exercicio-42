@@ -1,5 +1,9 @@
 import httpx
-from mcp.server.fastmcp import FastMCP
+
+try:
+    from mcp.server.fastmcp import FastMCP
+except ImportError:  # SDK MCP 2.x renomeou FastMCP para MCPServer
+    from mcp.server.mcpserver import MCPServer as FastMCP
 
 API = "http://localhost:8000"
 mcp = FastMCP("tarefas-mcp")
